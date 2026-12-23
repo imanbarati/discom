@@ -1,0 +1,26 @@
+فایروال همراه اول:
+
+masque h3 Opener: STUN:
+
+162.159.198.1 ⚠️
+162.159.199.2 ⚠️
+162.159.198.2 ✅
+162.159.199.1 ✅
+2606:4700:103::1 ✅
+2606:4700:103::2 ✅
+
+ports: 8095, 1701, 4500, 4443, 8443, 500, 443
+
+///
+
+masque h2 SNI: www.chess.com:
+
+all IPv6 ✅
+
+IPv4 ❔ a new method was found by @serenitium, and all the credit goes to him, However, it will only be released after h3 is completely blocked.
+
+//////////////////////////////
+
+فایروال ایرانسل:
+
+wireguard ✅

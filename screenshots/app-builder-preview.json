@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Discombubulator",
+      "hasCanvas": false,
+      "bodyTextLen": 2211,
+      "bodyTextHash": "838aff82f57ff385cc4ee318ab5f299a1f7cfeaea3c0d1c27355ec6a6d860286",
+      "bodyTextPrefix": "Discombubulator کانفیگ معمولی کلودفلر پیجز یا ورکر را برای فایرو",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Discombubulator",
+      "hasCanvas": false,
+      "bodyTextLen": 2211,
+      "bodyTextHash": "838aff82f57ff385cc4ee318ab5f299a1f7cfeaea3c0d1c27355ec6a6d860286",
+      "bodyTextPrefix": "Discombubulator کانفیگ معمولی کلودفلر پیجز یا ورکر را برای فایرو",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Check, Copy, Download, RotateCcw } from "lucide-react";
+import { NetworkDiagnostics } from "@/components/network-diagnostics";
 import { DEFAULT_IPV4, DEFAULT_IPV6, IPV4_PRESETS, IPV6_PRESETS } from "@/lib/recipes";
 import { MCI_H2_SNI, MCI_H3_OPENERS, MCI_H3_PORTS } from "@/lib/status";
 import { SAMPLE_INPUT, transform, type MethodId, type TransformResult } from "@/lib/transform";
@@ -298,6 +299,8 @@ function Home() {
           ))}
         </section>
       ) : null}
+
+      <NetworkDiagnostics />
 
       <StatusBoard copied={copied} onCopy={copy} />
 

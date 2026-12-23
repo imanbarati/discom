@@ -45,7 +45,7 @@ export function NetworkDiagnostics() {
   async function run() {
     if (running) return;
     setRunning(true);
-    setProbes(initial.map((probe) => ({ ...probe, state: "running" })));
+    setProbes(initial.map((probe) => ({ ...probe, state: "running" as const })));
     const update = (index: number, patch: Partial<Probe>) => setProbes((current) => current.map((item, i) => i === index ? { ...item, ...patch } : item));
     try {
       const detail = await stunProbe();

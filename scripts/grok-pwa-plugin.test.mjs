@@ -20,6 +20,8 @@ import {
 import { renderInstallPage } from "./grok-pwa-plugin.mjs";
 
 const TEMPLATE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+// Keep repository-specific src/lib/og/site.json out of these isolated plugin tests.
+process.chdir(mkdtempSync(join(tmpdir(), "grok-pwa-plugin-tests-")));
 
 test("injects before </head>", () => {
   const out = injectGrokPwaHead("<html><head><title>x</title></head><body></body></html>");

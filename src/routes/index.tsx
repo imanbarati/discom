@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Check, Copy, Download, RotateCcw } from "lucide-react";
+import { NetworkDiagnostics } from "@/components/network-diagnostics";
 import { DEFAULT_IPV4, DEFAULT_IPV6, IPV4_PRESETS, IPV6_PRESETS } from "@/lib/recipes";
 import { MCI_H2_SNI, MCI_H3_OPENERS, MCI_H3_PORTS } from "@/lib/status";
 import { SAMPLE_INPUT, transform, type MethodId, type TransformResult } from "@/lib/transform";
@@ -299,6 +300,8 @@ function Home() {
         </section>
       ) : null}
 
+      <NetworkDiagnostics />
+
       <StatusBoard copied={copied} onCopy={copy} />
 
       <p className="text-muted text-sm leading-relaxed">
@@ -317,7 +320,7 @@ function StatusBoard({ copied, onCopy }: { copied: string; onCopy: (value: strin
     <section className="grid gap-3 sm:grid-cols-2">
       <article className="border-line bg-surface rounded-2xl border p-4">
         <h2 className="font-display text-xl">Hamrah Aval</h2>
-        <p className="text-muted mt-1 text-sm">MASQUE H3, opener STUN. Shaky addresses stay listed so you can avoid them.</p>
+        <p className="text-muted mt-1 text-sm">Previously reported MASQUE H3 opener results; not a live ISP measurement. Re-test on the target SIM or fibre connection.</p>
         <ul className="mt-3 flex flex-col gap-2">
           {MCI_H3_OPENERS.map((item) => (
             <li key={item.address}>
@@ -328,7 +331,7 @@ function StatusBoard({ copied, onCopy }: { copied: string; onCopy: (value: strin
               >
                 <span className="font-mono text-sm break-all">{item.address}</span>
                 <span className={item.state === "works" ? "text-sage text-xs" : "text-warn text-xs"}>
-                  {copied === item.address ? "copied" : item.state === "works" ? "works" : "shaky"}
+                  {copied === item.address ? "copied" : item.state === "works" ? "reported works" : "reported shaky"}
                 </span>
               </button>
             </li>
@@ -339,7 +342,7 @@ function StatusBoard({ copied, onCopy }: { copied: string; onCopy: (value: strin
           onClick={() => onCopy(working, "h3-works")}
           className="text-accent mt-3 min-h-11 text-sm font-medium"
         >
-          {copied === "h3-works" ? "Copied working openers" : "Copy the four that work"}
+          {copied === "h3-works" ? "Copied working openers" : "Copy the four previously reported"}
         </button>
         <p className="text-muted mt-3 font-mono text-xs leading-relaxed">ports {MCI_H3_PORTS.join(", ")}</p>
         <button
@@ -356,7 +359,7 @@ function StatusBoard({ copied, onCopy }: { copied: string; onCopy: (value: strin
       </article>
       <article className="border-line bg-surface rounded-2xl border p-4">
         <h2 className="font-display text-xl">Irancell</h2>
-        <p className="text-sage mt-2 text-sm font-medium">WireGuard is up.</p>
+        <p className="text-sage mt-2 text-sm font-medium">WireGuard previously reported up (not live-verified here).</p>
         <p className="text-muted mt-2 text-sm leading-relaxed">
           CDN/worker still wants F&F if you care about upload. Decoy222 and IPv6 oob are the other two rewrites in the
           file below. WARP here can use either IP family. MASQUE H2 is the same path as Hamrah Aval.

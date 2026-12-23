@@ -10,9 +10,33 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: APP_NAME },
-      { name: "description", content: "Rewrite Cloudflare Pages configs for both Iranian mobile firewalls." },
+      { title: "Discombubulator — Cloudflare Config Rewriter" },
+      {
+        name: "description",
+        content:
+          "Rewrite and adapt Cloudflare Pages and Workers configurations for Iranian mobile networks. Generate adjusted configs for MCI and Irancell with a free, browser-based tool.",
+      },
+      {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
+      { name: "application-name", content: APP_NAME },
       { name: "theme-color", content: "#121410" },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: APP_NAME },
+      { property: "og:title", content: "Discombubulator — Cloudflare Config Rewriter" },
+      {
+        property: "og:description",
+        content:
+          "A free browser-based tool to rewrite Cloudflare Pages and Workers configs for MCI and Irancell mobile networks.",
+      },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Discombubulator — Cloudflare Config Rewriter" },
+      {
+        name: "twitter:description",
+        content:
+          "Rewrite Cloudflare configs for MCI and Irancell with a free browser-based tool.",
+      },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
